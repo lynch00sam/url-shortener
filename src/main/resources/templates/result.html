@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Your Short URL</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 80px; }
+        input { width: 420px; padding: 10px; border-radius: 6px; border: 1px solid #ccc; }
+        .btn { display:inline-block; padding: 10px 14px; background:#2ecc71; color:white; border-radius:6px; text-decoration:none; margin-top:18px; }
+    </style>
+</head>
+<body>
+<h1>Shortened!</h1>
+
+<p><strong>Original URL</strong></p>
+<input type="text" th:value="${originalUrl}" readonly />
+
+<br/><br/>
+
+<p><strong>Short URL</strong></p>
+<input id="short" type="text" th:value="${shortUrl}" readonly />
+
+<br/><br/>
+<a class="btn" th:href="${shortUrl}" target="_blank">Open Short URL</a>
+<a class="btn" href="/" style="background:#3498db; margin-left:10px;">Shorten another</a>
+
+<br/><br/>
+<small>Click the short link to verify it redirects.</small>
+
+<script>
+    // click to copy short url
+    document.getElementById('short')?.addEventListener('click', function () {
+        this.select();
+        document.execCommand('copy');
+        alert('Short URL copied to clipboard');
+    });
+</script>
+</body>
+</html>

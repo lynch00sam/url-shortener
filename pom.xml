@@ -1,0 +1,53 @@
+package com.asir.urlshortener.controller;
+
+        import com.asir.urlshortener.model.ShortUrl;
+        import com.asir.urlshortener.service.UrlService;
+        import org.springframework.stereotype.Controller;
+        import org.springframework.ui.Model;
+        import org.springframework.web.bind.annotation.*;
+
+        @Controller
+        public class UrlController {
+
+        private final UrlService urlService;
+
+        public UrlController(UrlService urlService) {
+        this.urlService = urlService;
+        }
+
+        // Load webpage
+        @GetMapping("/")
+        public String home() {
+        return "index";
+        }
+
+        // Handle form submission
+        @PostMapping("/shorten")
+        public String shortenUrl(@RequestParam("url") String url, Model model) {
+        ShortUrl s = urlService.createShortUrl(url);
+
+        String shortLink = "http://localhost:8080/" + s.getShortCode();
+
+        model.addAttribute("originalUrl", url);
+        model.addAttribute("shortUrl", shortLink);
+
+        return "result";
+        }
+
+        // Redirect logic
+        @GetMapping("/{code}")
+        public String redirect(@PathVariable String code) {
+        var result = urlService.getByShortCode(code);
+
+        if (result.isEmpty()) {
+        return "notfound";
+        }
+
+        String original = result.get().getOriginalUrl();
+        if (!original.startsWith("http://") && !original.startsWith("https://")) {
+        original = "https://" + original;
+        }
+
+        return "redirect:" + original;
+        }
+        }
